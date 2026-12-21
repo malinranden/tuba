@@ -1,14 +1,133 @@
-body {
-    min-height: 100vh;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: aquamarine;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-.parent {
-    width: 297mm;
-    height: 210mm;
-    background-color: rgb(79, 74, 223);
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #f4f4f9;
+}
+
+body {
+    display: flex;
+    justify-content: center; /* Centrerar horisontellt */
+    align-items: center;     /* Centrerar vertikalt mitt på skärmen */
+    padding: 30px 70px;      /* Ca 2 cm luft på sidorna */
+}
+
+/* Rutnät med exakt 13 kolumner */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(13, auto);
+    row-gap: 28px;
+    column-gap: 14px;
+}
+
+/* Själva lådan */
+.box {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    background-color: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 15px 11px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Placerar den extra rutan rakt under kolumn 8 */
+.extra-box {
+    grid-column: 8;
+}
+
+/* Tom cirkel */
+.circle {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 2px solid #334155;
+    background-color: transparent;
+}
+
+/* Ifylld cirkel */
+.circle.filled {
+    background-color: #334155;
+}
+
+/* Anpassning för mindre skärmar (t.ex. mindre laptops & surfplattor) */
+@media (max-width: 1350px) {
+    body {
+        padding: 20px;
+    }
+    .grid-container {
+        column-gap: 8px;
+        row-gap: 18px;
+    }
+    .box {
+        padding: 10px 6px;
+        gap: 4px;
+    }
+    .circle {
+        width: 11px;
+        height: 11px;
+    }
+}
+
+/* Anpassning för riktigt smala fönster / mobil */
+@media (max-width: 900px) {
+    body {
+        padding: 10px;
+    }
+    .grid-container {
+        column-gap: 4px;
+        row-gap: 10px;
+    }
+    .box {
+        padding: 6px 3px;
+        gap: 2px;
+        border-radius: 6px;
+    }
+    .circle {
+        width: 7px;
+        height: 7px;
+        border-width: 1.5px;
+    }
+}
+
+/* Utskriftsinställningar – tar bort gråa skuggor och ränder på papper/PDF */
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 10mm;
+    }
+
+    html, body {
+        background-color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 0;
+        min-height: auto;
+    }
+
+    .grid-container {
+        column-gap: 10px;
+        row-gap: 20px;
+    }
+
+    .box {
+        box-shadow: none !important;        /* Tar bort de gråa skugglinjerna */
+        border: 1.5px solid #334155;        /* Gör rutans kant tydlig på papper */
+        background-color: #ffffff;
+        padding: 10px 8px;
+    }
+
+    .circle {
+        width: 12px;
+        height: 12px;
+    }
 }

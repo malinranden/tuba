@@ -4,13 +4,138 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="/index.css">
-    <link rel="stylesheet" href="/normalize.css">
+    <link rel="stylesheet" href="index.css">
 </head>
 <body>
-    <section class="parent">
+    <div class="grid-container" id="box-grid"></div>
 
-        <div></div>
-    </section>
+    <script>
+        const gridContainer = document.getElementById('box-grid');
+
+        // Alla 78 lådor enligt pappret: 1 = ifylld, 0 = tom
+        const boxes = [
+            // --- RAD 1 ---
+            "1000", // Låda 1
+            "0100", // Låda 2
+            "0000", // Låda 3
+            "1100", // Låda 4
+            "1000", // Låda 5
+            "0100", // Låda 6
+            "1100", // Låda 7
+            "1000", // Låda 8
+            "0100", // Låda 9
+            "0000", // Låda 10
+            "0110", // Låda 11
+            "1100", // Låda 12
+            "1000", // Låda 13
+
+            // --- RAD 2 ---
+            "1000", // Låda 14
+            "0100", // Låda 15
+            "0000", // Låda 16
+            "0110", // Låda 17
+            "1100", // Låda 18
+            "1000", // Låda 19
+            "0100", // Låda 20
+            "0000", // Låda 21
+            "1100", // Låda 22
+            "1000", // Låda 23
+            "0100", // Låda 24
+            "1100", // Låda 25
+            "1000", // Låda 26
+
+            // --- RAD 3 ---
+            "0000", // Låda 27
+            "0101", // Låda 28
+            "0001", // Låda 29
+            "0110", // Låda 30
+            "1100", // Låda 31
+            "1000", // Låda 32
+            "0100", // Låda 33
+            "0000", // Låda 34
+            "0110", // Låda 35
+            "1100", // Låda 36
+            "1000", // Låda 37
+            "0100", // Låda 38
+            "0000", // Låda 39
+
+            // --- RAD 4 ---
+            "0001", // Låda 40
+            "0110", // Låda 41
+            "1100", // Låda 42
+            "1000", // Låda 43
+            "0100", // Låda 44
+            "0000", // Låda 45
+            "0101", // Låda 46
+            "0001", // Låda 47
+            "0110", // Låda 48
+            "1100", // Låda 49
+            "1000", // Låda 50
+            "0100", // Låda 51
+            "0000", // Låda 52
+
+            // --- RAD 5 ---
+            "1011", // Låda 53
+            "0111", // Låda 54
+            "0011", // Låda 55
+            "1001", // Låda 56
+            "0101", // Låda 57
+            "0001", // Låda 58
+            "0110", // Låda 59
+            "1100", // Låda 60
+            "1000", // Låda 61
+            "0100", // Låda 62
+            "0000", // Låda 63
+            "0101", // Låda 64
+            "0001", // Låda 65
+
+            // --- RAD 6 ---
+            "1100", // Låda 66
+            "1000", // Låda 67
+            "0100", // Låda 68
+            "0000", // Låda 69
+            "1111", // Låda 70
+            "1011", // Låda 71
+            "0111", // Låda 72
+            "0011", // Låda 73
+            "1001", // Låda 74
+            "0101", // Låda 75
+            "0001", // Låda 76
+            "0110", // Låda 77
+            "1100"  // Låda 78
+        ];
+
+        // Skapar alla 78 lådor
+        boxes.forEach(dots => {
+            const box = document.createElement('div');
+            box.classList.add('box');
+
+            dots.split('').forEach(isFilled => {
+                const circle = document.createElement('div');
+                circle.classList.add('circle');
+                if (isFilled === '1') {
+                    circle.classList.add('filled');
+                }
+                box.appendChild(circle);
+            });
+
+            gridContainer.appendChild(box);
+        });
+
+        // Skapar den extra rutan längst ner under kolumn 9
+        const extraBox = document.createElement('div');
+        extraBox.classList.add('box', 'extra-box');
+        
+        "1101".split('').forEach(isFilled => {
+            const circle = document.createElement('div');
+            circle.classList.add('circle');
+            if (isFilled === '1') {
+                circle.classList.add('filled');
+            }
+            extraBox.appendChild(circle);
+        });
+
+        gridContainer.appendChild(extraBox);
+    </script>
 </body>
 </html>
